@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=yellow-call-icon">
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
@@ -239,7 +239,7 @@
     </section>
 
     <!-- Projects section here -->
-    <section id="projects">
+    <section id="projects" data-projects-endpoint="">
         <div class="projects">
             <h1 class="header-10" data-aos="fade-up">Projects</h1>
             <div class="project-cards" data-aos="fade-up">
@@ -268,15 +268,15 @@
                 </article>
 
                 <article class="project-card">
-                    <img class="project-image" src="images/optimized/profile.jpg" alt="Business website preview" loading="lazy" decoding="async">
-                    <h2 class="project-title">Business Website</h2>
-                    <p class="project-description">A polished business website designed to showcase services, trust signals, and a straightforward customer contact flow.</p>
+                    <img class="project-image" src="images/shoe-ecommerce-preview.jpeg" alt="Shoe e-commerce website preview" loading="lazy" decoding="async">
+                    <h2 class="project-title">Shoe E-commerce Website</h2>
+                    <p class="project-description">A modern shoe e-commerce website with a polished shopping experience for browsing products and exploring footwear collections.</p>
                     <div class="project-technologies" aria-label="Technologies used">
                         <i class="fa-brands fa-html5" aria-hidden="true"></i>
                         <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
                         <i class="fa-brands fa-js" aria-hidden="true"></i>
                     </div>
-                    <a class="project-link" aria-disabled="true" title="Add the project URL to enable this link">View Project</a>
+                    <a class="project-link" href="https://shoestoreecommerce1.vercel.app/" target="_blank" rel="noopener noreferrer">View Project</a>
                 </article>
             </div>
         </div>
@@ -327,6 +327,13 @@
                                 <a href="mailto:andrewraji41@gmail.com">andrewraji41@gmail.com</a>
                             </div>
                         </div>
+                        <div class="contact-detail">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <div>
+                                <h3>Call Me</h3>
+                                <a href="tel:+2348155318100">+234 815 531 8100</a>
+                            </div>
+                        </div>
                     </div>
                     <div class="contact-socials" aria-label="Social profiles">
                         <a href="https://github.com/roxxy" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
@@ -342,6 +349,10 @@
             </div>
         </div>
     </section>
+    <a class="call-float" href="tel:+2348155318100" aria-label="Call Raji Andrew Oluwaseun" style="background-color: #dedb11; color: #111111; border: 2px solid #dffcff; box-shadow: 0 8px 24px rgba(223, 252, 255, 0.38)">
+        <i class="fa-solid fa-phone" aria-hidden="true" style="color: #111111"></i>
+        <span>Call Me</span>
+    </a>
     <footer class="site-footer">
         <p>&copy; 2026 Roxxy. All rights reserved.</p>
     </footer>
@@ -424,13 +435,6 @@
         contactForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            const endpoint = contactForm.dataset.endpoint.trim();
-            if (!endpoint) {
-                contactFormStatus.textContent = "The contact form is not configured yet. Please email me directly.";
-                contactFormStatus.dataset.state = "error";
-                return;
-            }
-
             const formData = new FormData(contactForm);
             const payload = Object.fromEntries(
                 ["name", "email", "subject", "message", "website"].map((field) => [
@@ -438,6 +442,23 @@
                     String(formData.get(field) || "").trim()
                 ])
             );
+
+            const endpoint = contactForm.dataset.endpoint.trim();
+            if (!endpoint) {
+                const whatsappMessage = [
+                    "New portfolio message",
+                    `Name: ${payload.name}`,
+                    `Email: ${payload.email}`,
+                    `Subject: ${payload.subject}`,
+                    `Message: ${payload.message}`
+                ].join("\n");
+                const whatsappUrl = `https://wa.me/2348155318100?text=${encodeURIComponent(whatsappMessage)}`;
+                window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+                contactForm.reset();
+                contactFormStatus.textContent = "Your WhatsApp message is ready to send.";
+                contactFormStatus.dataset.state = "success";
+                return;
+            }
 
             contactSubmitButton.disabled = true;
             contactSubmitButton.textContent = "Sending...";
@@ -468,6 +489,61 @@
                 contactSubmitButton.textContent = "Send Message";
             }
         });
+
+        const projectsSection = document.querySelector("#projects");
+        const projectsEndpoint = projectsSection.dataset.projectsEndpoint.trim().replace(/\/$/, "");
+        const projectCards = projectsSection.querySelector(".project-cards");
+
+        function renderProject(project) {
+            const card = document.createElement("article");
+            card.className = "project-card";
+            const image = document.createElement("img");
+            image.className = "project-image";
+            image.src = project.image;
+            image.alt = `${project.title} preview`;
+            image.loading = "lazy";
+            image.decoding = "async";
+            const title = document.createElement("h2");
+            title.className = "project-title";
+            title.textContent = project.title;
+            const description = document.createElement("p");
+            description.className = "project-description";
+            description.textContent = project.description;
+            card.append(image, title, description);
+            if (project.technologies) {
+                const technologies = document.createElement("p");
+                technologies.className = "project-technologies project-technology-labels";
+                technologies.setAttribute("aria-label", "Technologies used");
+                technologies.textContent = project.technologies.split(",").map((item) => item.trim()).filter(Boolean).join(" · ");
+                card.append(technologies);
+            }
+            if (project.projectUrl) {
+                const link = document.createElement("a");
+                link.className = "project-link";
+                link.href = project.projectUrl;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.textContent = "View Project";
+                card.append(link);
+            }
+            return card;
+        }
+
+        async function loadProjects() {
+            if (!projectsEndpoint) return;
+            const response = await fetch(`${projectsEndpoint}/api/projects/`);
+            const result = await response.json();
+            if (!response.ok || !result.ok) throw new Error(result.error || "Could not load projects.");
+            const uploadedProjects = result.projects;
+            projectCards.querySelectorAll(".backend-project-card").forEach((card) => card.remove());
+            uploadedProjects.forEach((project) => {
+                const card = renderProject(project);
+                card.classList.add("backend-project-card");
+                projectCards.append(card);
+            });
+        }
+
+        loadProjects().catch((error) => console.error("Projects could not be loaded:", error));
 
         AOS.init({
             duration: 700,
