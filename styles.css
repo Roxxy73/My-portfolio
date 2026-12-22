@@ -731,6 +731,12 @@ body {
 .project-card:hover .project-description{
     color: #e2e8f0;
 }
+.project-technology-labels{
+    display: block;
+    color: #dbeafe;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
 /* Projects section starts here */
 
 .contact-section{
@@ -958,6 +964,57 @@ body {
 }
 .contact-socials a:focus-visible{
     outline: 3px solid #e9f08f9a;
+    outline-offset: 3px;
+}
+.call-float{
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1000;
+    display: inline-flex;
+    width: 3.5rem;
+    height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #dffcff;
+    border-radius: 50%;
+    background: #dedb11;
+    color: #111111;
+    box-shadow: 0 8px 24px rgba(223, 252, 255, 0.38);
+    text-decoration: none;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.call-float i{
+    font-size: 1.35rem;
+}
+.call-float span{
+    position: absolute;
+    right: calc(100% + 0.65rem);
+    width: max-content;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    background: #111111;
+    color: #ffffff;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 0.78rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(0.35rem);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.call-float:hover,
+.call-float:focus-visible{
+    background: #f4ec06;
+    color: #111111;
+    transform: translateY(-3px);
+}
+.call-float:hover span,
+.call-float:focus-visible span{
+    opacity: 1;
+    transform: translateX(0);
+}
+.call-float:focus-visible{
+    outline: 3px solid #dffcff;
     outline-offset: 3px;
 }
 .site-footer{
@@ -1213,6 +1270,15 @@ body {
 }
 
 @media (max-width:520px){
+    .call-float{
+        right: 0.8rem;
+        bottom: 0.8rem;
+        width: 3.25rem;
+        height: 3.25rem;
+    }
+    .call-float span{
+        display: none;
+    }
     .site-header{
         width: 94%;
         left: 3%;
